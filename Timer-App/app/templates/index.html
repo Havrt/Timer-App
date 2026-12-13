@@ -7,14 +7,29 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+  <nav class="topnav" aria-label="Account">
+    <a href="{{ url_for('index') }}">Timer</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <form method="post" action="{{ url_for('logout') }}"><button class="nav-btn">Log out</button></form>
+  </nav>
   <header class="site-header">
     <h1 class="brand">Tempo</h1>
     <p class="tagline">A focus timer that helps college students study in timed sessions.</p>
   </header>
 
   <main class="card">
-    <!-- Presets: only 4 choices (Hick's Law), 25 preselected (Default effect) -->
-    <section class="presets" aria-label="Session length">
+    <div class="mode-picker">
+      <label for="mode-select">Mode</label>
+      <select id="mode-select" class="mode-select">
+        <option value="focus">⏱ Focus</option>
+        <option value="break">☕ Break</option>
+        <option value="stopwatch">⏲ Stopwatch</option>
+        <option value="custom">✎ Custom timer</option>
+      </select>
+    </div>
+
+    <!-- Focus: presets -->
+    <section id="presets" class="presets" aria-label="Session length">
       {% for p in presets %}
         <button class="preset {% if p == default %}active{% endif %}" data-minutes="{{ p }}">
           {{ p }} min{% if p == default %} <span class="badge">Recommended</span>{% endif %}
@@ -22,23 +37,77 @@
       {% endfor %}
     </section>
 
-    <div id="display" class="timer-display" aria-live="polite">{{ '%02d' % default }}:00</div>
+    <!-- Break / Stopwatch: short note -->
+    <p id="mode-note" class="mode-note" hidden></p>
+
+    <!-- Custom: minutes + seconds -->
+    <section id="custom" class="custom" aria-label="Custom time" hidden>
+      <div class="custom-time">
+        <label class="custom-field">
+          <input id="custom-min" type="number" min="0" max="599" step="1" value="10" inputmode="numeric">
+          <span>min</span>
+        </label>
+        <span class="custom-colon">:</span>
+        <label class="custom-field">
+          <input id="custom-sec" type="number" min="0" max="59" step="1" value="0" inputmode="numeric">
+          <span>sec</span>
+        </label>
+      </div>
+      <div class="quick">
+        <button data-add="60">+1 min</button>
+        <button data-add="300">+5 min</button>
+        <button data-add="600">+10 min</button>
+        <button data-add="0">Clear</button>
+      </div>
+    </section>
+
+    <div id="ring-wrap" class="ring-wrap">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+        <circle id="ring" class="ring-progress" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <div class="ring-center">
+        <div id="display" class="timer-display" aria-live="polite">{{ '%02d' % default }}:00</div>
+        <div id="ring-label" class="ring-label">Focus</div>
+      </div>
+    </div>
+
+    <div id="session-box">
+      <div id="dots" class="sessions" aria-hidden="true"></div>
+      <p id="sessions-text" class="sessions-text"></p>
+    </div>
+
     <p id="status" class="status">Ready to focus</p>
 
-    <!-- Start is the only large, high-contrast button (Von Restorff + Fitts's Law) -->
     <button id="start" class="btn-start">Start</button>
+
+    <!-- Shown after a focus session completes -->
+    <div id="break-offer" class="break-offer" hidden>
+      <button id="take-break" class="btn-start btn-break">Take a break</button>
+      <button id="skip-break" class="link-btn">Skip break</button>
+    </div>
 
     <div class="controls">
       <button id="pause" class="btn-secondary" disabled>Pause</button>
+      <button id="lap" class="btn-secondary" disabled hidden>Lap</button>
       <button id="reset" class="btn-secondary" disabled>Reset</button>
     </div>
+
+    <ol id="laps" class="laps" hidden></ol>
   </main>
 
   <footer class="site-footer">
-    CSI 3210 · Fall 2026 · {% if tracking %}Analytics on{% else %}Analytics off (no config.py){% endif %}
+    CSI 3210 · Fall 2026 · {% if tracking %}Analytics on{% else %}Analytics off{% endif %} · <a href="/typography">Type scale</a>
   </footer>
 
-  <script>window.TEMPO_DEFAULT = {{ default }};</script>
+  <script>
+    window.TEMPO = {
+      defaultPreset: {{ default }},
+      shortBreak: {{ break_minutes }},
+      longBreak: {{ long_break_minutes }},
+      perCycle: {{ per_cycle }}
+    };
+  </script>
   <script src="{{ url_for('static', filename='timer.js') }}"></script>
 </body>
 </html>
