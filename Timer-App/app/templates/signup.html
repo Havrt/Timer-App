@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<main class="card auth-card">
+  <h2>Create your account</h2>
+  <form method="post" class="auth-form" novalidate>
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" value="{{ form.name }}" autocomplete="name" required autofocus
+           {% if errors.name %}aria-invalid="true"{% endif %}>
+    {% if errors.name %}<p class="field-error">{{ errors.name }}</p>{% endif %}
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ form.email }}" autocomplete="email" required
+           {% if errors.email %}aria-invalid="true"{% endif %}>
+    {% if errors.email %}<p class="field-error">{{ errors.email }}</p>{% endif %}
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8"
+           aria-describedby="pw-hint" {% if errors.password %}aria-invalid="true"{% endif %}>
+    <p id="pw-hint" class="hint">At least 8 characters.</p>
+    {% if errors.password %}<p class="field-error">{{ errors.password }}</p>{% endif %}
+
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" name="confirm" type="password" autocomplete="new-password" required
+           {% if errors.confirm %}aria-invalid="true"{% endif %}>
+    {% if errors.confirm %}<p class="field-error">{{ errors.confirm }}</p>{% endif %}
+
+    <button class="btn-start" type="submit">Sign up</button>
+  </form>
+  <p class="auth-alt">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</main>
+{% endblock %}

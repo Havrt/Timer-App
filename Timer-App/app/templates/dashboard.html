@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block tagline %}Your usage since {{ member_since }}{% endblock %}
+{% block content %}
+<main class="card dash-card">
+  <section class="stats" aria-label="Usage summary">
+    <div class="stat"><span class="stat-num">{{ stats.focus_minutes }}</span><span class="stat-label">focus minutes</span></div>
+    <div class="stat"><span class="stat-num">{{ stats.sessions_completed }}</span><span class="stat-label">sessions completed</span></div>
+    <div class="stat"><span class="stat-num">{{ stats.sessions_started }}</span><span class="stat-label">sessions started</span></div>
+    <div class="stat"><span class="stat-num">{{ stats.completion_rate }}%</span><span class="stat-label">finished</span></div>
+    <div class="stat"><span class="stat-num">{{ stats.kept_default }}</span><span class="stat-label">used the 25 min default</span></div>
+    <div class="stat"><span class="stat-num">{{ stats.logins }}</span><span class="stat-label">logins</span></div>
+  </section>
+  <p class="mode-usage">Breaks taken: {{ mode_usage.breaks }} · Stopwatch runs: {{ mode_usage.stopwatch }} · Custom timers: {{ mode_usage.custom }}</p>
+
+  <h2>Last 7 days</h2>
+  <div class="week" role="img" aria-label="Focus minutes per day for the last 7 days">
+    {% for d in week %}
+    <div class="bar-col">
+      <span class="bar-val">{{ d.minutes }}</span>
+      <div class="bar" style="height: {{ (d.minutes / max_minutes * 100)|round|int }}%"></div>
+      <span class="bar-day">{{ d.label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2>Recent activity</h2>
+  {% if recent %}
+  <table class="activity">
+    <thead><tr><th scope="col">Event</th><th scope="col">Details</th><th scope="col">When</th></tr></thead>
+    <tbody>
+    {% for r in recent %}
+      <tr><td>{{ r.event }}</td><td>{{ r.detail }}</td><td>{{ r.when }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="status">No activity yet. <a href="{{ url_for('index') }}">Start a session</a>.</p>
+  {% endif %}
+</main>
+{% endblock %}
