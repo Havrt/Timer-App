@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Tempo{% endblock %} – Tempo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if current_user %}
+  <nav class="topnav" aria-label="Account">
+    <a href="{{ url_for('index') }}">Timer</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <form method="post" action="{{ url_for('logout') }}"><button class="nav-btn">Log out</button></form>
+  </nav>
+  {% endif %}
+  <header class="site-header">
+    <h1 class="brand">Tempo</h1>
+    <p class="tagline">{% block tagline %}A focus timer that helps college students study in timed sessions.{% endblock %}</p>
+  </header>
+  {% block content %}{% endblock %}
+  <footer class="site-footer">CSI 3210 · Fall 2026</footer>
+</body>
+</html>
