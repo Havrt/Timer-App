@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempo – Type scale</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .guide { width: min(94vw, 760px); text-align: left; }
+    .guide h2 { font-size: var(--fs-lg); line-height: 1.25; margin: 0 0 0.25rem; color: var(--accent-dark); }
+    .guide .lede { font-size: var(--fs-base); color: var(--muted); margin: 0 0 1.5rem; }
+    .row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: baseline;
+           padding: 0.9rem 0; border-bottom: 1px solid var(--soft); }
+    .meta { font-size: var(--fs-xs); color: var(--muted); font-family: "Consolas", monospace; line-height: 1.4; }
+    .meta b { display: block; font-size: var(--fs-sm); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+    .sample { color: var(--text); line-height: 1.25; }
+    .where { font-size: var(--fs-sm); color: var(--muted); margin-top: 0.3rem; line-height: 1.4; }
+    .section { margin-top: 2rem; }
+    .demo { border: 2px dashed var(--soft); border-radius: 16px; padding: 1.25rem; margin-top: 0.75rem; position: relative; }
+    .tag { display: inline-block; font-size: var(--fs-xs); font-family: "Consolas", monospace; color: #fff;
+           background: var(--accent); border-radius: 6px; padding: 0 0.35rem; margin-left: 0.5rem; vertical-align: middle; }
+    .demo > * + * { margin-top: 0.6rem; }
+    .demo .btn-start { width: auto; padding: 0.7rem 1.6rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header"><h1 class="brand">Tempo</h1><p class="tagline">Type scale</p></header>
+  <main class="card guide">
+    <h2>12 / 14 / 16 / 20 / 28 / 36 px</h2>
+    <p class="lede">Each step below is rendered with its own CSS token. These are the only text sizes in the app.</p>
+
+    {% for token, px, role, where in scale %}
+    <div class="row">
+      <div class="meta"><b>{{ px }}px</b>{{ token }}<br>{{ '%g' % (px / 16) }}rem</div>
+      <div>
+        <div class="sample" style="font-size: var({{ token }});">{{ role }} — Focus for 25 minutes</div>
+        <div class="where">{{ where }}</div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="section">
+      <h2>Applied to real Tempo elements</h2>
+      <p class="lede">These use the app's own classes, so they look exactly like the timer page.</p>
+      <div class="demo">
+        <div><h1 class="brand" style="display:inline">Tempo</h1><span class="tag">Heading · 36</span></div>
+        <div><p class="tagline" style="display:inline; margin:0">A focus timer that helps college students study.</p><span class="tag">Subheading · 20</span></div>
+        <div><button class="btn-start">Start</button><span class="tag">Primary action · 28</span></div>
+        <div><p class="status" style="display:inline; margin:0; color: var(--text)">Session complete — nice work!</p><span class="tag">Body · 16</span></div>
+        <div><button class="preset active">25 min <span class="badge">Recommended</span></button><span class="tag">Body 16 + badge 12</span></div>
+        <div><p class="sessions-text" style="display:inline; margin:0">3 sessions today</p><span class="tag">Caption · 14</span></div>
+        <div><span class="ring-label">Long break</span><span class="tag">Label · 12</span></div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><a href="/">← Back to timer</a></footer>
+</body>
+</html>
