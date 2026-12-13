@@ -1,6 +1,7 @@
 # Tempo
 
 A focus timer that helps college students study in timed sessions.
+Main is the updated version of Tempo. 
 
 CSI 3210 – Fall 2026 · Oakland University
 
